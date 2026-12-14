@@ -1,3 +1,5 @@
 node_modules/
 dist/
 .zfb*/
+test-results/
+playwright-report/
