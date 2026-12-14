@@ -51,7 +51,7 @@ typecheck は zfb check を実行します。ビルド後は dist/ 全体をサ�
 
 ## ブラウザテスト
 
-ビルド後に次を実行します。Linux の CI ではインストール時に --with-deps も指定します。
+ビルド後に次を実行します。Ubuntu 24.04 の CI ではインストール時に --with-deps も指定します。
 
 ```sh
 pnpm exec playwright install chromium
