@@ -61,3 +61,11 @@ pnpm test
 Playwright が 127.0.0.1 のポート 4377 にプレビューを起動します。既存の Chromium を使うときは PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH に実行ファイルの絶対パスを指定できます。
 
 390、639、640、1440 px でナビゲーション、表示コードの一致、操作、フォーカス、タイマーの解除、例外からの復旧、JavaScript 無効時の HTML を検証します。ブラウザの警告・エラーは失敗として扱います。09 で期待する失敗は画面内の指定したメッセージだけです。画面の画像は test-results/ に生成されます。
+
+## Cloudflare Workers への公開
+
+公開先: https://zfb-example-zudo-react.zudolab.dev/
+
+Cloudflare Workers Builds は、このリポジトリの `main` だけを公開対象にします。Node.js 24 と pnpm 10.30.3 を使い、ルートで `pnpm install --frozen-lockfile && pnpm build` を実行した後、`cd deploy && npm exec --yes --package=cf@1.1.0 -- cf deploy ../dist` で静的ファイルを配信します。Worker スクリプトやシークレットは不要です。
+
+Cloudflare を使わずに動かす開発・プレビュー手順は変わりません。GitHub Actions は同じ `dist/` に対する `cf deploy ../dist --dry-run` で配信用の構成を認証情報なしで確認し、公開は行いません。
