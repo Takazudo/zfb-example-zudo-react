@@ -15,9 +15,13 @@
     "@takazudo/zfb-runtime": "9.0.3"
   },
   "devDependencies": {
-    "@playwright/test": "1.56.1",
+    "@playwright/test": "1.66.0",
     "@types/node": "22.19.0",
     "typescript": "5.9.3"
   },
-  "packageManager": "pnpm@10.30.3"
+  "engines": {
+    "node": "26.15.0",
+    "pnpm": "12.29.0"
+  },
+  "packageManager": "pnpm@12.29.0"
 }

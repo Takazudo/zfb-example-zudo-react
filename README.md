@@ -4,7 +4,7 @@ React や JSX に慣れた人が、静的 HTML に小さな操作領域を加え
 
 ## 手元で動かす
 
-Node.js 24 と pnpm 10.30.3 を使います。pnpm のバージョンは package.json の packageManager に固定しています。公開版の @takazudo/zfb と @takazudo/zfb-runtime はどちらも 9.0.3 です。クラウドの認証情報は不要です。
+Node.js 26.15.0 と pnpm 12.29.0 を使います。Node.js は .nvmrc に、pnpm のバージョンは package.json の packageManager に固定しています。公開版の @takazudo/zfb と @takazudo/zfb-runtime はどちらも 9.0.3 です。クラウドの認証情報は不要です。
 
 ```sh
 pnpm install --frozen-lockfile
@@ -66,6 +66,6 @@ Playwright が 127.0.0.1 のポート 4377 にプレビューを起動します�
 
 公開先: https://zfb-example-zudo-react.zudolab.dev/
 
-Cloudflare Workers Builds は、このリポジトリの `main` だけを公開対象にします。Node.js 24 と pnpm 10.30.3 を使い、ルートで `pnpm install --frozen-lockfile && pnpm build` を実行した後、`cd deploy && npm exec --yes --package=cf@1.1.0 -- cf deploy ../dist` で静的ファイルを配信します。Worker スクリプトやシークレットは不要です。
+Cloudflare Workers Builds は、このリポジトリの `main` だけを公開対象にします。Node.js 26.15.0（.nvmrc）と pnpm 12.29.0（package.json の packageManager）を使い、ルートで `pnpm install --frozen-lockfile && pnpm build` を実行した後、`cd deploy && npm exec --yes --package=cf@1.1.0 -- cf deploy ../dist` で静的ファイルを配信します。Worker スクリプトやシークレットは不要です。
 
 Cloudflare を使わずに動かす開発・プレビュー手順は変わりません。GitHub Actions は同じ `dist/` に対する `cf deploy ../dist --dry-run` で配信用の構成を認証情報なしで確認し、公開は行いません。
