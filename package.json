@@ -15,7 +15,7 @@
     "@takazudo/zfb-runtime": "9.0.3"
   },
   "devDependencies": {
-    "@playwright/test": "1.56.1",
+    "@playwright/test": "1.66.0",
     "@types/node": "22.19.0",
     "typescript": "5.9.3"
   },
