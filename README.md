@@ -4,9 +4,10 @@ React や JSX に慣れた人が、静的 HTML に小さな操作領域を加え
 
 ## 手元で動かす
 
-Node.js 26.15.0 と pnpm 12.29.0 を使います。Node.js は .nvmrc に、pnpm のバージョンは package.json の packageManager に固定しています。公開版の @takazudo/zfb と @takazudo/zfb-runtime はどちらも 9.0.3 です。クラウドの認証情報は不要です。
+Node.js 26.13.1 と pnpm 12.26.0 を使います。どちらも `mise.toml` に固定しています。Cloudflare Workers Builds 向けに `.node-version` も同じ Node.js を指します。公開版の @takazudo/zfb と @takazudo/zfb-runtime はどちらも 10.0.1 です。クラウドの認証情報は不要です。
 
 ```sh
+mise install
 pnpm install --frozen-lockfile
 pnpm dev
 ```
@@ -19,7 +20,7 @@ pnpm build
 pnpm preview
 ```
 
-typecheck は zfb check を実行します。ビルド後は dist/ 全体をサイトのルートに置けます。各ディレクトリの index.html を返す HTTP サーバーを使ってください。
+typecheck は zfb check を実行します。ビルド後は dist/ 全体をサイトのルートに置けます。各ディレクトリの index.html を返す HTTP サーバーを使ってください。zfb 10 では静的出力のファイル名がデコード済み UTF-8 パスになります。この教材のルートは ASCII なので、出力パスはこれまでと同じです。
 
 ## 学ぶ順序
 
@@ -49,6 +50,8 @@ typecheck は zfb check を実行します。ビルド後は dist/ 全体をサ�
 
 詳しくは [公式ガイド](https://zfb.zudolab.dev/docs/zudo-react/) を参照してください。
 
+見た目は `styles/global.css` の authored CSS です。`zfb.config.json` で zudo-wind を無効にしています。この教材は zudo-react の操作を扱うので、ユーティリティクラスへの移行はしていません。
+
 ## ブラウザテスト
 
 ビルド後に次を実行します。Ubuntu 24.04 の CI ではインストール時に --with-deps も指定します。
@@ -66,6 +69,6 @@ Playwright が 127.0.0.1 のポート 4377 にプレビューを起動します�
 
 公開先: https://zfb-example-zudo-react.zudolab.dev/
 
-Cloudflare Workers Builds は、このリポジトリの `main` だけを公開対象にします。Node.js 26.15.0（.nvmrc）と pnpm 12.29.0（package.json の packageManager）を使い、ルートで `pnpm install --frozen-lockfile && pnpm build` を実行した後、`cd deploy && npm exec --yes --package=cf@1.1.0 -- cf deploy ../dist` で静的ファイルを配信します。Worker スクリプトやシークレットは不要です。
+Cloudflare Workers Builds は、このリポジトリの `main` だけを公開対象にします。Node.js 26.13.1（`.node-version`。Workers Builds は `.nvmrc` か `.node-version` を読みます）と pnpm 12.26.0（package.json の packageManager）を使い、ルートで `pnpm install --frozen-lockfile && pnpm build` を実行した後、`cd deploy && npm exec --yes --package=cf@1.1.0 -- cf deploy ../dist` で静的ファイルを配信します。Worker スクリプトやシークレットは不要です。
 
 Cloudflare を使わずに動かす開発・プレビュー手順は変わりません。GitHub Actions は同じ `dist/` に対する `cf deploy ../dist --dry-run` で配信用の構成を認証情報なしで確認し、公開は行いません。
