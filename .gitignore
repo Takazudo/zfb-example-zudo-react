@@ -3,3 +3,4 @@ dist/
 .zfb*/
 test-results/
 playwright-report/
+deploy/.cloudflare/
