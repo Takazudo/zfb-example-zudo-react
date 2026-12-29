@@ -4,7 +4,7 @@ React や JSX に慣れた人が、静的 HTML に小さな操作領域を加え
 
 ## 手元で動かす
 
-Node.js 26.13.1 と pnpm 12.26.0 を使います。どちらも `mise.toml` に固定しています。Cloudflare Workers Builds 向けに `.node-version` も同じ Node.js を指します。公開版の @takazudo/zfb と @takazudo/zfb-runtime はどちらも 10.0.1 です。クラウドの認証情報は不要です。
+Node.js 26.13.1 と pnpm 12.26.0 を使います。どちらも `mise.toml` に固定しています。Cloudflare Workers Builds 向けに `.node-version` も同じ Node.js を指します。公開版の @takazudo/zfb と @takazudo/zfb-runtime はどちらも 10.2.1 です。クラウドの認証情報は不要です。
 
 ```sh
 mise install
